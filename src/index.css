@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #456259;
+  --color-primary-container: #5d7b71;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #f4fff9;
+  
+  --color-secondary: #5b5f5f;
+  --color-secondary-container: #dde0df;
+  --color-on-secondary: #ffffff;
+  
+  --color-surface: #f8faf8;
+  --color-surface-container: #eceeec;
+  --color-surface-container-low: #f2f4f2;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-high: #e7e9e7;
+  
+  --color-on-surface: #191c1b;
+  --color-on-surface-variant: #414845;
+  
+  --color-outline: #727975;
+  --color-outline-variant: #c1c8c4;
+
+  --shadow-soft: 0 4px 20px rgba(118, 148, 138, 0.15);
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
+  }
+}
+
+.tonal-layer {
+  @apply bg-surface-container-lowest shadow-soft;
+}
+
