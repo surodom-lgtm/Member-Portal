@@ -1,6 +1,6 @@
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Mail, Lock, Eye, Check, Globe } from 'lucide-react';
-import { useState } from 'react';
 
 interface LoginViewProps {
   onLogin: () => void;
@@ -8,6 +8,20 @@ interface LoginViewProps {
 
 export default function LoginView({ onLogin }: LoginViewProps) {
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    
+    if (email === 'admin' && password === 'password') {
+      onLogin();
+    } else {
+      setError('อีเมลหรือรหัสผ่านไม่ถูกต้อง (Try admin/password)');
+    }
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6 md:p-10 bg-surface">
@@ -16,7 +30,7 @@ export default function LoginView({ onLogin }: LoginViewProps) {
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-5xl grid md:grid-cols-2 bg-surface-container-lowest rounded-[32px] overflow-hidden shadow-soft"
       >
-        {/* Branding Side */}
+        {/* branding side remains the same */}
         <div className="relative hidden md:flex flex-col justify-between p-12 bg-primary overflow-hidden">
           <div className="relative z-10">
             <div className="flex items-center gap-3 mb-8">
@@ -43,7 +57,6 @@ export default function LoginView({ onLogin }: LoginViewProps) {
             </div>
           </div>
 
-          {/* Abstract background decorative image placeholder effect */}
           <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
             <img 
               src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop" 
@@ -62,7 +75,16 @@ export default function LoginView({ onLogin }: LoginViewProps) {
               <p className="text-on-surface-variant text-sm">กรุณากรอกรายละเอียดเพื่อเข้าสู่หน้าแดชบอร์ดของคุณ</p>
             </header>
 
-            <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); onLogin(); }}>
+            <form className="space-y-6" onSubmit={handleSubmit}>
+              {error && (
+                <motion.div 
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  className="bg-red-50 text-red-600 p-3 rounded-xl text-xs font-bold ring-1 ring-red-100"
+                >
+                  {error}
+                </motion.div>
+              )}
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider ml-1" htmlFor="email">อีเมล</label>
                 <div className="relative group">
@@ -70,8 +92,10 @@ export default function LoginView({ onLogin }: LoginViewProps) {
                   <input 
                     className="w-full pl-12 pr-4 py-4 bg-surface-container-low border border-outline-variant rounded-xl text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/5 transition-all text-sm"
                     id="email"
-                    type="email"
-                    placeholder="name@company.com"
+                    type="text"
+                    placeholder="admin"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
               </div>
@@ -84,7 +108,9 @@ export default function LoginView({ onLogin }: LoginViewProps) {
                     className="w-full pl-12 pr-12 py-4 bg-surface-container-low border border-outline-variant rounded-xl text-on-surface placeholder:text-outline/60 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/5 transition-all text-sm"
                     id="password"
                     type={showPassword ? "text" : "password"}
-                    placeholder="••••••••"
+                    placeholder="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                   />
                   <button 
                     type="button"
